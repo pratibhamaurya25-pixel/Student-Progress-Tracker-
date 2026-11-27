@@ -1,4 +1,7 @@
+
 const progressForm = document.getElementById("progressForm");
+
+const API_URL = "https://student-progress-tracker-u8qg.onrender.com";
 
 progressForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -13,9 +16,8 @@ progressForm.addEventListener("submit", async (event) => {
     document.getElementById("completionPercentage").value;
 
   try {
-
     const response = await fetch(
-      "http://localhost:5000/progress",
+      `${API_URL}/progress`,
       {
         method: "POST",
 
@@ -31,6 +33,10 @@ progressForm.addEventListener("submit", async (event) => {
       }
     );
 
+    if (!response.ok) {
+      throw new Error("Failed to add student progress");
+    }
+
     const data = await response.json();
 
     console.log(data);
@@ -40,11 +46,8 @@ progressForm.addEventListener("submit", async (event) => {
     progressForm.reset();
 
   } catch (error) {
-
     console.log(error);
 
     alert("Something went wrong!");
-
   }
 });
-
